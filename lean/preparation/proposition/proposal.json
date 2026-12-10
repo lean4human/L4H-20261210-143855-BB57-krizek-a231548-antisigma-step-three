@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $A(n)$ be the sum of the positive integers at most $n$ that do not divide $n$. Krizek conjectured that",
+      "id": "antisigma-definition",
+      "lean_fragment": "def KrizekA231548.antisigma (n : ℕ) : ℕ :=\n  ∑ d ∈ (Finset.Icc 1 n).filter (fun d => ¬ d ∣ n), d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function is the antisigma function referenced in the first comment of OEIS A231548. For positive $n$, the sum agrees with OEIS A024816 because $n$ divides itself. The same sum gives $A(0)=0$ since its index set is empty, so the inequality at $n=3$ holds automatically. Both arguments are positive for $n\\ge 4$.",
+      "id": "positive-input-agreement",
+      "lean_fragment": "def KrizekA231548.antisigma (n : ℕ) : ℕ :=\n  ∑ d ∈ (Finset.Icc 1 n).filter (fun d => ¬ d ∣ n), d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(n-3)\\le A(n)\\qquad\\text{for every integer }n\\ge 3.\n$$",
+      "id": "gap-three-universal-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → KrizekA231548.antisigma (n - 3) ≤ KrizekA231548.antisigma n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function is the antisigma function referenced in the first comment of OEIS A231548. For positive $n$, the sum agrees with OEIS A024816 because $n$ divides itself. The same sum gives $A(0)=0$ since its index set is empty, so the inequality at $n=3$ holds automatically. Both arguments are positive for $n\\ge 4$.",
+      "id": "zero-boundary",
+      "lean_fragment": "def KrizekA231548.antisigma (n : ℕ) : ℕ :=\n  ∑ d ∈ (Finset.Icc 1 n).filter (fun d => ¬ d ∣ n), d\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → KrizekA231548.antisigma (n - 3) ≤ KrizekA231548.antisigma n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the full universal comparison in the conjectured direction. The fixed upstream result proves its negation by a strict decrease at the recorded input.",
+      "credit": "Jaroslav Krizek proposed the conjecture in the November 12, 2013 OEIS entry. TrureTuring contributors provided the fixed formal disproof at the admissible input 332640.",
+      "motivation": "The third comment in OEIS A231548 asks whether the sum of positive nondivisors can decrease across a step of three.",
+      "statement": "For each natural number $n$, let $A(n)$ be the sum of the positive integers at most $n$ that do not divide $n$. Krizek conjectured that\n\n$$\nA(n-3)\\le A(n)\\qquad\\text{for every integer }n\\ge 3.\n$$",
+      "title": "Krizek’s OEIS A231548 conjecture on antisigma with step three"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标保留原猜想的全称量词和不等式方向。固定上游声明在合法自变量处给出严格下降，推出整个目标的否定。",
+      "credit": "Jaroslav Krizek 于 2013 年 11 月 12 日在 OEIS A231548 提出猜想。TrureTuring 贡献者随后在固定声明中以 332640 为反例完成形式化否证。",
+      "motivation": "OEIS A231548 第三条评论考察自变量增加三时，正非约数之和是否可能下降。",
+      "statement": "对每个自然数 $n$，令 $A(n)$ 为所有不整除 $n$ 且不超过 $n$ 的正整数之和。Krizek 猜想，对每个整数 $n\\ge 3$，都有\n\n$$\nA(n-3)\\le A(n).\n$$",
+      "title": "Krizek 关于非约数和在步长为三时的单调性猜想（OEIS A231548）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143855-BB57-krizek-a231548-antisigma-step-three",
+  "review_scope": {
+    "boundary_cases": "When n=3, the earlier value A(0) is the empty sum and gives a true inequality against A(3). Both inputs are positive when n ≥ 4.",
+    "correspondence": {
+      "conclusion": "The frozen text and Lean both put A(n−3) on the left of ≤ and A(n) on the right. This says there is no strict decrease from the earlier value to the later one.",
+      "correspondence": "The filter and summand encode the source definition directly. The natural order converts the denial of a strict decrease into the oriented inequality, with the same three-unit shift.",
+      "definitions": "Lean sums the positive d at most n for which d does not divide n. For positive n its endpoint contributes nothing because n divides itself, agreeing with A024816.",
+      "hypotheses": "The comparison runs over natural n subject to 3 ≤ n. Thus n and n−3 are natural, and both arguments are positive whenever n is at least four.",
+      "reviewer": "site-review-R3gxIZM6o2shxY5DAKrpCq7RE_M-cMfH4RqfFChDFT4",
+      "scope": "The target covers the entire step-three conjecture. The source’s step-two sequence, example and terminal-digit observation describe the entry, and the step-one comparison is a cross-reference.",
+      "source_statement": "The third and final comment of OEIS A231548 conjectures that no n has antisigma(n) strictly smaller than antisigma(n−3). The first comment supplies the definition."
+    },
+    "dependencies": "The target imports Mathlib for natural-number operations and filtered finite sums. The subsequent Solution cites the separately pinned TrureTuring result.",
+    "domains": "Both A and its summation operate on natural numbers. The displayed integer n ≥ 3 is equivalently a natural n with that bound.",
+    "nonvacuity": "The guard holds at n=4 and all larger natural inputs. The fixed refutation instantiates it at the explicit input 332640.",
+    "preparer": "site-publication-ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
+    "reviewer": "site-review-R3gxIZM6o2shxY5DAKrpCq7RE_M-cMfH4RqfFChDFT4",
+    "source_sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce",
+    "target_digest": "2cf7b22991ae59a2d803619af71ab896947589abeb3fb430298af9bb0daad9e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A231548, third and final COMMENTS entry (%C), beginning “Conjecture: there are no numbers n such that”. The first comment defines antisigma. AUTHOR records Jaroslav Krizek and November 12, 2013.",
+    "path": "README.md",
+    "prior_credit": "Jaroslav Krizek proposed the conjecture in OEIS A231548 on November 12, 2013. The fixed TrureTuring declaration refutes it at $n=332640$.",
+    "revision": "ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
+    "sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce"
+  },
+  "source_digest": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce",
+  "sources": {
+    "README.md": {
+      "sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef KrizekA231548.antisigma (n : ℕ) : ℕ :=\n  ∑ d ∈ (Finset.Icc 1 n).filter (fun d => ¬ d ∣ n), d\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → KrizekA231548.antisigma (n - 3) ≤ KrizekA231548.antisigma n\n",
+    "state": "preparing",
+    "target_digest": "2cf7b22991ae59a2d803619af71ab896947589abeb3fb430298af9bb0daad9e5"
+  },
+  "target_id": "proposition"
+}
