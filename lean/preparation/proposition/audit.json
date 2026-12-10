@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the closed interval from 1 to 0 is empty. For positive n the endpoint n divides itself and is removed by the filter.",
+      "clause": "antisigma-definition",
+      "conclusion": "The definition yields the value A(n) in the source. The comparison of two such values is anchored in the gap-three inequality clause.",
+      "definitions": "The closed interval from 1 to n supplies the positive indices at most n. The filter keeps exactly those d that fail to divide n and the summand is d itself.",
+      "dependencies": "The definition uses Mathlib finite intervals, filters, natural divisibility and finite sums. It has no dependence on the imported upstream refutation.",
+      "hypotheses": "Positivity and the upper bound apply to the summation index d. The definition of the function requires only that its input be natural.",
+      "nonvacuity": "The function is defined for all natural inputs. The index filter may be empty at some inputs and an empty sum defines a natural value.",
+      "quantifiers": "The introductory sentence defines a value for each natural n. Lean binds n as a natural number and evaluates a finite sum of natural numbers.",
+      "scope_and_credit": "The definition comes from A231548 comment one and its A024816 link. The definition also supplies the A used in Krizek’s third comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the only candidate index divides the input and the filter is empty. At zero the Lean definition gives the designated empty-sum extension.",
+      "clause": "positive-input-agreement",
+      "conclusion": "Every contributing index in the closed interval is already strictly below n. Both descriptions give the same sum at every positive input.",
+      "definitions": "A024816 describes positive nondivisors below n. Lean starts from the closed interval from 1 to n and filters out every divisor, including n.",
+      "dependencies": "Natural divisibility supplies n dividing itself, and finite-interval membership supplies the bounds on d. The target needs no A024816 library declaration.",
+      "hypotheses": "The agreement with the positive-input source definition uses n greater than zero. The lower endpoint 1 makes all summation indices positive.",
+      "nonvacuity": "Positive inputs occur throughout the comparison range from n=4 onward. Agreement is an equality of definitions throughout that range.",
+      "quantifiers": "The agreement with A024816 holds for each positive n. The Lean function is defined on all naturals, which also allows an empty sum at zero.",
+      "scope_and_credit": "A231548 line 200 and the linked A024816 name give the two endpoint conventions. The agreement explains why the Lean interval uses an inclusive upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower endpoint n=3 the previous input is zero. For every n at least four the previous and current inputs are positive.",
+      "clause": "gap-three-universal-comparison",
+      "conclusion": "The order on the natural sums transforms the denial of A(n) < A(n−3) into A(n−3) ≤ A(n). The shifted argument is on the left in README and Lean.",
+      "definitions": "The same antisigma function appears at n−3 and n. Lean forms both arguments in the natural numbers and uses the same filtered sum in each value.",
+      "dependencies": "The target uses the finite-sum definition and the order and subtraction operations on naturals. The upstream declaration belongs to the subsequent proof submission.",
+      "hypotheses": "The only precondition is 3 ≤ n. The definition of A supplies the natural codomain, and the lower bound makes natural subtraction agree with the source shift.",
+      "nonvacuity": "The statement quantifies over an inhabited unbounded range. For instance n=4 satisfies the guard, and a single admissible strict decrease refutes the universal assertion.",
+      "quantifiers": "The source denies the existence of any decreasing instance. The frozen statement quantifies over every integer at least three, represented in Lean by a natural n with the same lower bound.",
+      "scope_and_credit": "The third OEIS comment supplies the conjecture credited to Jaroslav Krizek. TrureTuring later refutes the full assertion with its fixed result declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs below three are outside the guard. At three the zero value makes the comparison true, and from four on the shift stays positive.",
+      "clause": "zero-boundary",
+      "conclusion": "At n=3 the left side is A(0)=0 and the right side is a natural number, so the extra boundary comparison holds automatically.",
+      "definitions": "By the same Lean definition, A(0) is the sum of d over the filtered interval from 1 to 0. That interval and its filter are empty.",
+      "dependencies": "The endpoint check uses natural subtraction, emptiness of the finite interval and zero as the least natural. These facts concern the displayed definition itself.",
+      "hypotheses": "The endpoint is eligible because 3 ≤ 3. For n at least four the source comparison uses two positive inputs and the zero extension has no effect.",
+      "nonvacuity": "The positive-input comparison is present already at n=4. The automatic zero boundary leaves the universal obligation on all positive pairs intact.",
+      "quantifiers": "The guard includes the endpoint n=3 and all larger naturals. The empty-sum extension at zero supplies the value required at precisely that endpoint.",
+      "scope_and_credit": "The frozen README explicitly documents the zero extension used for formalization. The original OEIS phrase compares inputs at distance three and gives the same requirement on positive pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3cd06b8593ef3b43e98ef8ec907114c0c186801987d2694fa242959ccecd8c3",
+  "repository": "lean4human/L4H-20261210-143855-BB57-krizek-a231548-antisigma-step-three",
+  "reviewer_operation": "site-review-R3gxIZM6o2shxY5DAKrpCq7RE_M-cMfH4RqfFChDFT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the full OEIS A231548 entry, its signed archive quotation, and the anchored frozen README and Target. The first comment gives the nondivisor sum, and the third and final comment supplies the sole independent conjecture in the entry. The natural domain, lower bound, earlier and later arguments, inequality direction and automatic zero boundary are all accounted for. The NAME, step-two example, terminal-digit observation and step-one cross-reference supply context for the sequence. The pinned TrureTuring declaration is a later complete disproof of this exact universal comparison.",
+  "source_digest": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce",
+  "target_id": "proposition"
+}
