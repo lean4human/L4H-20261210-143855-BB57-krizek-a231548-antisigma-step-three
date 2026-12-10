@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-143855-BB57-krizek-a231548-antisigma-step-three",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, let $A(n)$ be the sum of the positive integers at most $n$ that do not divide $n$. Krizek conjectured that\n\n$$\nA(n-3)\\le A(n)\\qquad\\text{for every integer }n\\ge 3.\n$$",
+          "title": "Krizek’s OEIS A231548 conjecture on antisigma with step three",
+          "value": "The conjecture asks whether the sum of nondivisors can decrease when its argument increases by three."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，令 $A(n)$ 为所有不整除 $n$ 且不超过 $n$ 的正整数之和。Krizek 猜想，对每个整数 $n\\ge 3$，都有\n\n$$\nA(n-3)\\le A(n).\n$$",
+          "title": "Krizek 关于非约数和在步长为三时的单调性猜想（OEIS A231548）",
+          "value": "该猜想考察自变量增加 3 时，非约数和是否可能下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaroslav Krizek"
+        ],
+        "locator": "A231548, third and final COMMENTS entry (%C), beginning “Conjecture: there are no numbers n such that”. The first comment defines antisigma. AUTHOR records Jaroslav Krizek and November 12, 2013.",
+        "path": "README.md",
+        "prior_credit": "Jaroslav Krizek proposed the conjecture in OEIS A231548 on November 12, 2013. The fixed TrureTuring declaration refutes it at $n=332640$.",
+        "revision": "ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
+        "sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce"
+      },
+      "state": "preparing",
+      "target_digest": "2cf7b22991ae59a2d803619af71ab896947589abeb3fb430298af9bb0daad9e5"
+    }
+  }
 }
