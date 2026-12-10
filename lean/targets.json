@@ -24,6 +24,30 @@
           "value": "该猜想考察自变量增加 3 时，非约数和是否可能下降。"
         }
       },
+      "review": {
+        "boundary_cases": "When n=3, the earlier value A(0) is the empty sum and gives a true inequality against A(3). Both inputs are positive when n ≥ 4.",
+        "correspondence": {
+          "conclusion": "The frozen text and Lean both put A(n−3) on the left of ≤ and A(n) on the right. This says there is no strict decrease from the earlier value to the later one.",
+          "correspondence": "The filter and summand encode the source definition directly. The natural order converts the denial of a strict decrease into the oriented inequality, with the same three-unit shift.",
+          "definitions": "Lean sums the positive d at most n for which d does not divide n. For positive n its endpoint contributes nothing because n divides itself, agreeing with A024816.",
+          "hypotheses": "The comparison runs over natural n subject to 3 ≤ n. Thus n and n−3 are natural, and both arguments are positive whenever n is at least four.",
+          "reviewer": "site-review-R3gxIZM6o2shxY5DAKrpCq7RE_M-cMfH4RqfFChDFT4",
+          "scope": "The target covers the entire step-three conjecture. The source’s step-two sequence, example and terminal-digit observation describe the entry, and the step-one comparison is a cross-reference.",
+          "source_statement": "The third and final comment of OEIS A231548 conjectures that no n has antisigma(n) strictly smaller than antisigma(n−3). The first comment supplies the definition."
+        },
+        "dependencies": "The target imports Mathlib for natural-number operations and filtered finite sums. The subsequent Solution cites the separately pinned TrureTuring result.",
+        "domains": "Both A and its summation operate on natural numbers. The displayed integer n ≥ 3 is equivalently a natural n with that bound.",
+        "evidence": {
+          "audit_sha256": "b339172895c30c3597945e8dc94564474e181272c49a8e0fd72aedc7686e35c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3cd06b8593ef3b43e98ef8ec907114c0c186801987d2694fa242959ccecd8c3"
+        },
+        "nonvacuity": "The guard holds at n=4 and all larger natural inputs. The fixed refutation instantiates it at the explicit input 332640.",
+        "preparer": "site-publication-ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
+        "reviewer": "site-review-R3gxIZM6o2shxY5DAKrpCq7RE_M-cMfH4RqfFChDFT4",
+        "source_sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce",
+        "target_digest": "2cf7b22991ae59a2d803619af71ab896947589abeb3fb430298af9bb0daad9e5"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "ec00f84f0a3f40826e3293c0acb0f4e8b19f7331",
         "sha256": "f18a1f6b43395a1d8a3a407780a6cb08bbbca376a578a86cdec80ee3760b12ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cf7b22991ae59a2d803619af71ab896947589abeb3fb430298af9bb0daad9e5"
     }
   }
